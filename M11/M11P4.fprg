@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="M11P4"/>
+        <attribute name="authors" value="rafae"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-29 08:25:06 PM"/>
+        <attribute name="created" value="cmFmYWU7UkFGQTsyMDI2LTExLTI5OzA4OjA5OjU1IFBNOzIwODc="/>
+        <attribute name="edited" value="cmFmYWU7UkFGQTsyMDI2LTExLTI5OzA4OjI1OjA2IFBNOzE7MjE4OQ=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="lastName" type="String" array="False" size=""/>
+            <declare name="score1" type="Real" array="False" size=""/>
+            <declare name="score2" type="Real" array="False" size=""/>
+            <declare name="score3" type="Real" array="False" size=""/>
+            <declare name="handicap" type="Real" array="False" size=""/>
+            <declare name="average" type="Real" array="False" size=""/>
+            <declare name="handicapAverage" type="Real" array="False" size=""/>
+            <output expression="&quot;Enter bowler's last name:&quot;" newline="True"/>
+            <input variable="lastName"/>
+            <output expression="&quot;Enter game score 1:&quot;" newline="True"/>
+            <input variable="score1"/>
+            <output expression="&quot;Enter game score 2:&quot;" newline="True"/>
+            <input variable="score2"/>
+            <output expression="&quot;Enter game score 3:&quot;" newline="True"/>
+            <input variable="score3"/>
+            <output expression="&quot;Enter handicap:&quot;" newline="True"/>
+            <input variable="handicap"/>
+            <assign variable="average" expression="calcAverage(score1, score2, score3)"/>
+            <assign variable="handicapAverage" expression="calcHandicapAverage(average, handicap)"/>
+            <output expression="&quot;Last Name: &quot; &amp; lastName" newline="True"/>
+            <output expression="&quot;Average Score: &quot; &amp; average" newline="True"/>
+            <output expression="&quot;Average Score With Handicap: &quot; &amp; handicapAverage" newline="True"/>
+        </body>
+    </function>
+    <function name="calcAverage" type="Real" variable="average">
+        <parameters>
+            <parameter name="score1" type="Real" array="False"/>
+            <parameter name="score2" type="Real" array="False"/>
+            <parameter name="score3" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="average" type="Real" array="False" size=""/>
+            <assign variable="average" expression="(score1 + score2 + score3) / 3"/>
+        </body>
+    </function>
+    <function name="calcHandicapAverage" type="Real" variable="handicapAverage">
+        <parameters>
+            <parameter name="average" type="Real" array="False"/>
+            <parameter name="handicap" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="handicapAverage" type="Real" array="False" size=""/>
+            <assign variable="handicapAverage" expression="average + handicap"/>
+        </body>
+    </function>
+</flowgorithm>

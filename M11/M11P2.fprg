@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="M11P2"/>
+        <attribute name="authors" value="rafae"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-29 07:44:53 PM"/>
+        <attribute name="created" value="cmFmYWU7UkFGQTsyMDI2LTExLTI5OzA3OjAwOjUxIFBNOzIwNzM="/>
+        <attribute name="edited" value="cmFmYWU7UkFGQTsyMDI2LTExLTI5OzA3OjQ0OjUzIFBNOzE7MjE5MQ=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="lastName" type="String" array="False" size=""/>
+            <declare name="score1" type="Real" array="False" size=""/>
+            <declare name="score2" type="Real" array="False" size=""/>
+            <declare name="score3" type="Real" array="False" size=""/>
+            <declare name="totalPoints" type="Real" array="False" size=""/>
+            <declare name="average" type="Real" array="False" size=""/>
+            <output expression="&quot;Enter student's last name:&quot;" newline="True"/>
+            <input variable="lastName"/>
+            <output expression="&quot;Enter exam score 1:&quot;" newline="True"/>
+            <input variable="score1"/>
+            <output expression="&quot;Enter exam score 2:&quot;" newline="True"/>
+            <input variable="score2"/>
+            <output expression="&quot;Enter exam score 3:&quot;" newline="True"/>
+            <input variable="score3"/>
+            <assign variable="totalPoints" expression="calcTotal(score1, score2, score3)"/>
+            <assign variable="average" expression="calcAverage(totalPoints)"/>
+            <output expression="&quot;Last Name: &quot; &amp; lastName" newline="True"/>
+            <output expression="&quot;Total Points: &quot; &amp; totalPoints" newline="True"/>
+            <output expression="&quot;Average: &quot; &amp; average" newline="True"/>
+        </body>
+    </function>
+    <function name="calcAverage" type="Real" variable="average">
+        <parameters>
+            <parameter name="totalPoints" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="average" type="Real" array="False" size=""/>
+            <assign variable="average" expression="totalPoints / 3"/>
+        </body>
+    </function>
+    <function name="calcTotal" type="Real" variable="totalPoints">
+        <parameters>
+            <parameter name="score1" type="Real" array="False"/>
+            <parameter name="score2" type="Real" array="False"/>
+            <parameter name="score3" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="totalPoints" type="Real" array="False" size=""/>
+            <assign variable="totalPoints" expression="score1 + score2 + score3"/>
+        </body>
+    </function>
+</flowgorithm>

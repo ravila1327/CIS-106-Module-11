@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="M11P3"/>
+        <attribute name="authors" value="rafae"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-29 08:07:07 PM"/>
+        <attribute name="created" value="cmFmYWU7UkFGQTsyMDI2LTExLTI5OzA3OjQ1OjAyIFBNOzIwNzg="/>
+        <attribute name="edited" value="cmFmYWU7UkFGQTsyMDI2LTExLTI5OzA4OjA3OjA3IFBNOzE7MjE5MA=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="lastName" type="String" array="False" size=""/>
+            <declare name="sales" type="Real" array="False" size=""/>
+            <declare name="commission" type="Real" array="False" size=""/>
+            <declare name="target" type="Real" array="False" size=""/>
+            <output expression="&quot;Enter salesperson last name:&quot;" newline="True"/>
+            <input variable="lastName"/>
+            <output expression="&quot;Enter sales&quot;" newline="True"/>
+            <input variable="sales"/>
+            <assign variable="commission" expression="calcCommission(sales)"/>
+            <assign variable="target" expression="calcTarget(sales)"/>
+            <output expression="&quot;Salesperson: &quot; &amp; lastName" newline="True"/>
+            <output expression="&quot;Commission: $&quot; &amp; commission" newline="True"/>
+            <output expression="&quot;Next Year's Target: $&quot; &amp; target" newline="True"/>
+        </body>
+    </function>
+    <function name="calcCommission" type="Real" variable="commission">
+        <parameters>
+            <parameter name="sales" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="commission" type="Real" array="False" size=""/>
+            <if expression="sales &gt; 100000">
+                <then>
+                    <assign variable="commission" expression="sales * .10"/>
+                </then>
+                <else>
+                    <assign variable="commission" expression="sales * .05"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="calcTarget" type="Real" variable="target">
+        <parameters>
+            <parameter name="sales" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="target" type="Real" array="False" size=""/>
+            <assign variable="target" expression="sales * .05"/>
+        </body>
+    </function>
+</flowgorithm>

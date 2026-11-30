@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="M11P5"/>
+        <attribute name="authors" value="rafae"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-29 08:45:23 PM"/>
+        <attribute name="created" value="cmFmYWU7UkFGQTsyMDI2LTExLTI5OzA4OjI1OjA5IFBNOzIwODQ="/>
+        <attribute name="edited" value="cmFmYWU7UkFGQTsyMDI2LTExLTI5OzA4OjQ1OjIzIFBNOzE7MjE5MA=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="lastName" type="String" array="False" size=""/>
+            <declare name="dependents" type="Integer" array="False" size=""/>
+            <declare name="grossIncome" type="Real" array="False" size=""/>
+            <declare name="adjustedIncome" type="Real" array="False" size=""/>
+            <declare name="incomeTax" type="Integer" array="False" size=""/>
+            <output expression="&quot;Enter last name:&quot;" newline="True"/>
+            <input variable="lastName"/>
+            <output expression="&quot;Enter number of dependents:&quot;" newline="True"/>
+            <input variable="dependents"/>
+            <output expression="&quot;Enter gross income:&quot;" newline="True"/>
+            <input variable="grossIncome"/>
+            <assign variable="adjustedIncome" expression="calcAdjustedIncome(grossIncome, dependents)"/>
+            <assign variable="incomeTax" expression="calcTax(adjustedIncome)"/>
+            <output expression="&quot;Last Name: &quot; &amp; lastName" newline="True"/>
+            <output expression="&quot;Gross Income: $&quot; &amp; grossIncome" newline="True"/>
+            <output expression="&quot;Adjusted Gross Income: $&quot; &amp; adjustedIncome" newline="True"/>
+            <output expression="&quot;Income Tax: $&quot; &amp; incomeTax" newline="True"/>
+        </body>
+    </function>
+    <function name="calcAdjustedIncome" type="Real" variable="adjustedIncome">
+        <parameters>
+            <parameter name="grossIncome" type="Real" array="False"/>
+            <parameter name="dependents" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="adjustedIncome" type="Real" array="False" size=""/>
+            <assign variable="adjustedIncome" expression="grossIncome - (dependents * 12000)"/>
+        </body>
+    </function>
+    <function name="calcTax" type="Real" variable="incomeTax">
+        <parameters>
+            <parameter name="adjustedIncome" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="incomeTax" type="Real" array="False" size=""/>
+            <if expression="adjustedIncome &gt; 50000">
+                <then>
+                    <assign variable="incomeTax" expression="adjustedIncome * .2"/>
+                </then>
+                <else>
+                    <assign variable="incomeTax" expression="adjustedIncome * .1"/>
+                </else>
+            </if>
+            <if expression="incomeTax &lt; 0">
+                <then>
+                    <assign variable="incomeTax" expression="100"/>
+                </then>
+                <else/>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
